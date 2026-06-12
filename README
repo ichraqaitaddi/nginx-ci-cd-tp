@@ -1,0 +1,10 @@
+Le niveau 1,
+j’ai créé une application web très simple en HTML. J’ai ensuite versionné mon projet avec Git et je l’ai envoyé sur GitHub pour le sauvegarder en ligne.
+
+Le niveau 2,
+j’ai conteneurisé mon application avec Docker. Pour cela, j’ai créé un Dockerfile
+et un fichier de configuration Nginx
+
+Le niveau 3
+ consiste à automatiser le build et le déploiement de l’application grâce à un pipeline CI/CD avec GitHub Actions
+ Le niveau 3 permet d’automatiser la création et le push de l’image Docker grâce à GitHub Actions, sans intervention manuelle
