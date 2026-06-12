@@ -1,23 +1,39 @@
+# Nom du workflow (affiché dans l'onglet Actions de GitHub)
 name: CI CD Docker Nginx
 
+# Déclencheur du workflow
+# Ici, il s'exécute automatiquement à chaque push sur la branche main
 on:
   push:
     branches:
       - main
 
+# Définition des tâches à exécuter
 jobs:
   build-and-push:
+
+    # Machine virtuelle utilisée par GitHub Actions
     runs-on: ubuntu-latest
 
+    # Étapes du pipeline CI/CD
     steps:
+
+      # 1. Récupérer le code du repository
+      # Permet de copier ton projet dans la machine virtuelle
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # 2. Connexion à Docker Hub
+      # Utilise les secrets GitHub (username + token) pour s'authentifier
       - name: Login to Docker Hub
         run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
+      # 3. Construire l'image Docker
+      # Utilise le Dockerfile pour créer une image contenant ton application
       - name: Build Docker image
         run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/mon-nginx:latest .
 
+      # 4. Envoyer l'image sur Docker Hub
+      # Permet de stocker et partager l'image pour qu'elle soit réutilisable
       - name: Push Docker image
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/mon-nginx:latest
